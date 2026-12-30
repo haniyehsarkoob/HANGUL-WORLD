@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games | Hangul World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Jua&display=swap');
+
+:root{
+    --bg:#f7efff;
+    --surface:rgba(255,255,255,.86);
+    --solid:#fffaff;
+    --text:#39216f;
+    --muted:#8b78ad;
+    --pink:#ed72c4;
+    --purple:#9162e9;
+    --border:#e8d5fa;
+    --shadow:0 12px 35px rgba(104,65,161,.12);
+}
+
+body.dark{
+    --bg:#19142d;
+    --surface:rgba(42,33,66,.91);
+    --solid:#29203f;
+    --text:#f4eaff;
+    --muted:#b6a4d6;
+    --pink:#ef83cf;
+    --purple:#a98aff;
+    --border:#51416f;
+    --shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Nunito',sans-serif;
+    background:
+    radial-gradient(circle at 10% 20%,rgba(245,174,225,.3),transparent 28%),
+    radial-gradient(circle at 90% 70%,rgba(173,157,255,.2),transparent 30%),
+    var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* FLOATING HANGUL */
+
+.floating-letter{
+    position:fixed;
+    z-index:-1;
+    font-family:'Jua',sans-serif;
+    font-size:65px;
+    opacity:.13;
+    color:var(--purple);
+    animation:float 7s ease-in-out infinite;
+    pointer-events:none;
+}
+.letter-one{top:24%;left:5%}
+.letter-two{top:66%;right:7%;animation-delay:2s}
+.letter-three{top:12%;right:20%;animation-delay:4s}
+
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-25px) rotate(8deg)}
+}
+
+/* HEADER - SAME DESIGN AS INDEX */
+
+.site-header{
+    width:min(1450px,94%);
+    margin:22px auto 0;
+    min-height:82px;
+    padding:12px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:25px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(18px);
+    position:relative;
+    z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:190px}
+.brand-logo{
+    width:53px;height:53px;border-radius:17px;
+    background:linear-gradient(140deg,#f8b5e7,#b99bff);
+    color:white;display:grid;place-items:center;
+    font-family:'Jua',sans-serif;font-size:25px;
+    box-shadow:0 5px 14px rgba(166,103,220,.25);
+    transform:rotate(-5deg);
+}
+.brand-name{font-size:18px;font-weight:900;line-height:1.05;letter-spacing:-.5px}
+.brand-tagline{display:block;color:var(--muted);font-size:10px;margin-top:4px;font-weight:700}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:5px;flex:1}
+.nav-link{
+    padding:11px 13px;border-radius:15px;
+    color:var(--text);font-size:13px;font-weight:800;
+    transition:.25s;white-space:nowrap;
+}
+.nav-link:hover,.nav-link.active{background:#f8d9f0;color:#b13d9a}
+body.dark .nav-link:hover,body.dark .nav-link.active{background:#49345f;color:#f4a5dd}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button{
+    border:1px solid var(--border);background:var(--solid);
+    color:var(--text);padding:10px 13px;border-radius:14px;
+    font-weight:900;font-size:12px;
+}
+.login-status{
+    background:#f8e0f3;color:#9b3b91;padding:9px 13px;
+    border-radius:14px;font-size:12px;font-weight:900;
+}
+body.dark .login-status{background:#49345f;color:#f6b6e4}
+
+/* PAGE */
+
+main{width:min(1250px,92%);margin:55px auto 50px}
+
+.page-heading{text-align:center;margin-bottom:38px}
+.eyebrow{
+    display:inline-block;padding:9px 17px;border-radius:30px;
+    background:var(--surface);border:1px solid var(--border);
+    color:#bd58a9;font-size:12px;font-weight:900;
+    margin-bottom:18px;
+}
+.page-heading h1{
+    font-family:'Jua',sans-serif;
+    font-size:clamp(35px,5vw,55px);
+    margin-bottom:12px;
+}
+.gradient-word{
+    background:linear-gradient(90deg,#ec65bd,#9664e9);
+    -webkit-background-clip:text;color:transparent;
+}
+.page-heading p{color:var(--muted);font-weight:700;font-size:15px}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:35px;
+}
+.stat-card{
+    display:flex;align-items:center;gap:14px;
+    padding:19px;border-radius:21px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+.stat-icon{
+    width:48px;height:48px;border-radius:16px;
+    display:grid;place-items:center;
+    font-size:22px;
+    background:linear-gradient(140deg,#f7b5e2,#b6a0fa);
+}
+.stat-card strong{display:block;font-family:'Jua',sans-serif;font-size:23px}
+.stat-card span{font-size:11px;color:var(--muted);font-weight:800}
+
+/* GAME CARDS */
+
+.section-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:20px;
+}
+.section-title h2{font-family:'Jua',sans-serif;font-size:25px}
+.section-title span{font-size:12px;color:var(--muted);font-weight:800}
+
+.games-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.game-card{
+    position:relative;
+    padding:24px;
+    border-radius:24px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    transition:.25s;
+}
+.game-card:hover{transform:translateY(-6px)}
+.game-icon{
+    width:66px;height:66px;
+    border-radius:21px;
+    display:grid;place-items:center;
+    font-size:32px;
+    background:linear-gradient(140deg,#f7b5e2,#b6a0fa);
+    margin-bottom:17px;
+}
+.game-card h3{font-family:'Jua',sans-serif;font-size:21px;margin-bottom:7px}
+.game-card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}
+.game-info{
+    display:flex;justify-content:space-between;
+    color:var(--muted);font-size:11px;font-weight:900;
+    margin:17px 0 13px;
+}
+.play-button{
+    width:100%;border:0;border-radius:13px;
+    padding:12px;color:white;font-weight:900;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    transition:.2s;
+}
+.play-button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+
+/* DAILY CHALLENGE */
+
+.daily-challenge{
+    margin-top:35px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:24px 27px;
+    background:linear-gradient(110deg,rgba(244,194,230,.65),rgba(205,190,255,.65));
+    border:1px solid var(--border);
+    border-radius:24px;
+}
+body.dark .daily-challenge{background:linear-gradient(110deg,#49304f,#39305d)}
+.daily-challenge h3{font-family:'Jua',sans-serif;font-size:20px;margin-bottom:5px}
+.daily-challenge p{font-size:12px;color:var(--muted);font-weight:700}
+.challenge-button{
+    border:0;border-radius:13px;padding:13px 20px;
+    color:white;font-weight:900;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    white-space:nowrap;
+}
+
+/* GAME MODAL */
+
+.modal-overlay{
+    display:none;position:fixed;inset:0;
+    background:rgba(30,18,55,.58);
+    backdrop-filter:blur(7px);
+    z-index:100;align-items:center;justify-content:center;padding:18px;
+}
+.modal-overlay.show{display:flex}
+.game-modal{
+    width:min(560px,100%);max-height:90vh;overflow-y:auto;
+    padding:29px;border-radius:27px;
+    background:var(--solid);border:1px solid var(--border);
+    box-shadow:0 20px 70px rgba(0,0,0,.2);
+    animation:modalIn .25s ease;
+}
+@keyframes modalIn{
+    from{opacity:0;transform:translateY(15px) scale(.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-top{
+    display:flex;justify-content:space-between;
+    align-items:center;margin-bottom:20px;
+}
+.modal-top h2{font-family:'Jua',sans-serif;font-size:25px}
+.close-modal{
+    width:35px;height:35px;border-radius:12px;
+    border:1px solid var(--border);
+    background:transparent;color:var(--text);
+}
+.question-progress{
+    width:100%;height:8px;background:var(--border);
+    border-radius:20px;overflow:hidden;margin-bottom:20px;
+}
+.question-progress div{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#ed72c4,#9865e9);
+    transition:.3s;
+}
+.question-count{
+    color:var(--muted);font-size:12px;font-weight:900;
+    margin-bottom:12px;
+}
+.question-text{
+    font-family:'Jua',sans-serif;
+    font-size:27px;text-align:center;
+    line-height:1.5;margin:20px 0;
+}
+.question-hint{
+    text-align:center;color:var(--muted);
+    font-size:12px;margin-bottom:20px;
+}
+.answer-options{display:grid;gap:10px}
+.answer-option{
+    padding:14px;border:1px solid var(--border);
+    background:var(--surface);border-radius:14px;
+    color:var(--text);font-weight:800;text-align:left;
+    transition:.2s;
+}
+.answer-option:hover{border-color:var(--purple);background:rgba(166,125,230,.1)}
+.answer-option.correct{background:#dff5e8;border-color:#72c99a;color:#276b49}
+.answer-option.wrong{background:#ffe5ec;border-color:#f0a0b7;color:#a33c5c}
+.answer-option:disabled{cursor:default}
+.feedback{
+    min-height:25px;text-align:center;
+    font-size:13px;font-weight:900;margin-top:15px;
+}
+.next-button{
+    width:100%;padding:14px;border:0;border-radius:14px;
+    color:white;font-weight:900;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    margin-top:16px;
+}
+.next-button:disabled{opacity:.45;cursor:not-allowed}
+.result-box{text-align:center;padding:15px 5px}
+.result-score{
+    font-family:'Jua',sans-serif;
+    font-size:58px;color:var(--purple);
+    margin:15px 0;
+}
+.result-box h3{font-family:'Jua',sans-serif;font-size:25px}
+.result-box p{color:var(--muted);font-size:13px;margin:12px 0 20px;line-height:1.7}
+
+/* FOOTER */
+
+footer{
+    width:min(1450px,94%);margin:0 auto 20px;
+    border-radius:22px;padding:19px 25px;
+    background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;color:var(--muted);font-size:12px;font-weight:800;
+}
+footer strong{color:var(--text)}
+
+@media(max-width:1050px){
+    .site-header{flex-wrap:wrap}
+    .main-nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+}
+@media(max-width:760px){
+    .site-header{width:94%;padding:12px;border-radius:20px}
+    .brand{min-width:auto}
+    .brand-name{font-size:15px}
+    .nav-link{padding:9px 11px;font-size:12px}
+    .games-grid{grid-template-columns:repeat(2,1fr)}
+    .daily-challenge{flex-direction:column;text-align:center}
+    footer{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+    .games-grid{grid-template-columns:1fr}
+    .brand-tagline{display:none}
+    .brand-logo{width:43px;height:43px}
+    .brand-name{font-size:13px}
+    .login-status{display:none}
+    main{margin-top:35px}
+    .stats{gap:8px}
+    .stat-card{padding:12px;gap:8px}
+    .stat-icon{width:38px;height:38px;font-size:18px}
+    .stat-card strong{font-size:19px}
+    .stat-card span{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-letter letter-one">가</div>
+<div class="floating-letter letter-two">한</div>
+<div class="floating-letter letter-three">글</div>
+
+<!-- SAME HEADER AS INDEX AND LESSONS -->
+
+<header class="site-header">
+
+    <a href="index.html" class="brand">
+        <div class="brand-logo">한글</div>
+        <div>
+            <div class="brand-name">HANGUL<br>WORLD</div>
+            <span class="brand-tagline">Learn Korean your way ♡</span>
+        </div>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">⌂ Home</a>
+        <a href="lessons.html" class="nav-link">▣ Lessons</a>
+        <a href="games.html" class="nav-link active">♧ Games</a>
+        <a href="tests.html" class="nav-link">♜ Tests</a>
+        <a href="progress.html" class="nav-link">▥ Progress</a>
+        <a href="about.html" class="nav-link">ⓘ About</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="language-button" id="languageButton">🇰🇷 EN⌄</button>
+        <span class="login-status" id="headerGreeting"></span>
+    </div>
+
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <div class="eyebrow">✦ PLAY · LEARN · REPEAT ✦</div>
+        <h1>Learning Korean Can Be <span class="gradient-word">Fun!</span></h1>
+        <p>Practice your Korean skills through small challenges and interactive games.</p>
+    </section>
+
+    <section class="stats">
+
+        <article class="stat-card">
+            <div class="stat-icon">🎮</div>
+            <div>
+                <strong id="gamesPlayed">0</strong>
+                <span>Games Played</span>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div>
+                <strong id="totalScore">0</strong>
+                <span>Total Points</span>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div>
+                <strong id="bestScore">0%</strong>
+                <span>Best Result</span>
+            </div>
+        </article>
+
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Choose Your Game ♡</h2>
+            <span>6 Interactive Activities</span>
+        </div>
+
+        <div class="games-grid">
+
+            <article class="game-card">
+                <div class="game-icon">🧠</div>
+                <h3>Word Match</h3>
+                <p>Match Korean words with their correct English meanings.</p>
+                <div class="game-info"><span>Vocabulary</span><span>5 Questions</span></div>
+                <button class="play-button" data-game="match">Play Now →</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-icon">가</div>
+                <h3>Hangul Master</h3>
+                <p>Recognize Korean letters and choose their correct sounds.</p>
+                <div class="game-info"><span>Hangul</span><span>5 Questions</span></div>
+                <button class="play-button" data-game="hangul">Play Now →</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-icon">💬</div>
+                <h3>Sentence Builder</h3>
+                <p>Choose the right words to complete simple Korean sentences.</p>
+                <div class="game-info"><span>Grammar</span><span>5 Questions</span></div>
+                <button class="play-button" data-game="sentence">Play Now →</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-icon">🔎</div>
+                <h3>Word Detective</h3>
+                <p>Use clues to discover the meaning of Korean vocabulary.</p>
+                <div class="game-info"><span>Vocabulary</span><span>5 Questions</span></div>
+                <button class="play-button" data-game="detective">Play Now →</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-icon">⚡</div>
+                <h3>Quick Quiz</h3>
+                <p>Answer a mix of short questions and test what you remember.</p>
+                <div class="game-info"><span>Mixed Skills</span><span>5 Questions</span></div>
+                <button class="play-button" data-game="quiz">Play Now →</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-icon">📅</div>
+                <h3>Daily Practice</h3>
+                <p>Complete a short daily challenge and build a learning habit.</p>
+                <div class="game-info"><span>Daily Challenge</span><span>5 Questions</span></div>
+                <button class="play-button" data-game="daily">Play Now →</button>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="daily-challenge">
+        <div>
+            <h3>Ready for a Little Challenge? ♡</h3>
+            <p>Practice a few questions every day and improve your Korean step by step.</p>
+        </div>
+        <button class="challenge-button" id="dailyButton">Start Daily Practice →</button>
+    </section>
+
+</main>
+
+<footer>
+    <div>♡ <strong>HANGUL WORLD</strong> · Learn · Practice · Achieve ♡</div>
+    <div>Designed & Developed by <strong>Haniyeh</strong> ♡</div>
+</footer>
+
+<!-- GAME MODAL -->
+
+<div class="modal-overlay" id="gameOverlay">
+    <div class="game-modal">
+
+        <div class="modal-top">
+            <h2 id="gameTitle">Word Match</h2>
+            <button class="close-modal" id="closeGame">✕</button>
+        </div>
+
+        <div class="question-progress">
+            <div id="questionBar"></div>
+        </div>
+
+        <div id="questionArea">
+            <div class="question-count" id="questionCount">Question 1 / 5</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="question-hint" id="questionHint"></div>
+            <div class="answer-options" id="answerOptions"></div>
+            <div class="feedback" id="feedback"></div>
+            <button class="next-button" id="nextQuestion" disabled>Next Question →</button>
+        </div>
+
+        <div id="resultArea" style="display:none"></div>
+
+    </div>
+</div>
+
+<script>
+/* ACCESS PROTECTION */
+
+function readStoredJSON(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key) || "null");
+    } catch {
+        return null;
+    }
+}
+
+const user = readStoredJSON("hangul_world_user");
+
+if (!user) {
+    alert("Please log in first to access Games!");
+    window.location.replace("index.html");
+}
+
+/* HEADER SETTINGS */
+
+document.body.classList.toggle(
+    "dark",
+    localStorage.getItem("hangul_world_theme") === "dark"
+);
+
+const languageButton = document.getElementById("languageButton");
+let language = localStorage.getItem("hangul_world_language") || "EN";
+
+function updateLanguageButton() {
+    languageButton.textContent =
+        language === "EN" ? "🇰🇷 EN⌄" : "🇰🇷 한국어⌄";
+}
+
+updateLanguageButton();
+
+languageButton.addEventListener("click", () => {
+    language = language === "EN" ? "KR" : "EN";
+    localStorage.setItem("hangul_world_language", language);
+    updateLanguageButton();
+});
+
+if (user) {
+    document.getElementById("headerGreeting").textContent = "Hi, " + user.name;
+}
+
+/* GAME QUESTIONS */
+
+const games = {
+
+    match: {
+        title:"Word Match",
+        hint:"Choose the correct meaning of this Korean word.",
+        questions:[
+            {q:"학교",a:"School",o:["School","Hospital","Library","Restaurant"]},
+            {q:"친구",a:"Friend",o:["Teacher","Friend","Student","Family"]},
+            {q:"물",a:"Water",o:["Milk","Coffee","Water","Juice"]},
+            {q:"책",a:"Book",o:["Notebook","Bag","Book","Pencil"]},
+            {q:"집",a:"Home",o:["Store","Home","Classroom","Market"]}
+        ]
+    },
+
+    hangul: {
+        title:"Hangul Master",
+        hint:"Choose the correct sound of the Korean character.",
+        questions:[
+            {q:"ㄱ",a:"g / k",o:["b / p","g / k","n","m"]},
+            {q:"ㄴ",a:"n",o:["d / t","m","n","s"]},
+            {q:"ㅁ",a:"m",o:["m","r / l","h","g / k"]},
+            {q:"ㅏ",a:"a",o:["eo","o","a","u"]},
+            {q:"ㅗ",a:"o",o:["u","i","o","a"]}
+        ]
+    },
+
+    sentence: {
+        title:"Sentence Builder",
+        hint:"Choose the missing word to complete the sentence.",
+        questions:[
+            {q:"저는 학생____.",a:"이에요",o:["이에요","있어요","가요","먹어요"]},
+            {q:"물을 ____.",a:"마셔요",o:["읽어요","마셔요","자요","써요"]},
+            {q:"학교에 ____.",a:"가요",o:["먹어요","가요","마셔요","읽어요"]},
+            {q:"책을 ____.",a:"읽어요",o:["자요","가요","읽어요","와요"]},
+            {q:"친구를 ____.",a:"만나요",o:["만나요","먹어요","마셔요","있어요"]}
+        ]
+    },
+
+    detective: {
+        title:"Word Detective",
+        hint:"Read the clue and find the Korean word.",
+        questions:[
+            {q:"You use this to write. What is it?",a:"연필",o:["연필","의자","물","문"]},
+            {q:"You sleep on this.",a:"침대",o:["책상","침대","창문","가방"]},
+            {q:"You drink this every day.",a:"물",o:["책","물","옷","연필"]},
+            {q:"This person teaches students.",a:"선생님",o:["학생","친구","선생님","가족"]},
+            {q:"You open and close this.",a:"문",o:["문","수건","음식","우유"]}
+        ]
+    },
+
+    quiz: {
+        title:"Quick Quiz",
+        hint:"Choose the correct answer.",
+        questions:[
+            {q:"What does 사과 mean?",a:"Apple",o:["Banana","Apple","Orange","Grape"]},
+            {q:"How do you say 'Thank you' in Korean?",a:"감사합니다",o:["안녕하세요","죄송합니다","감사합니다","괜찮아요"]},
+            {q:"What does 선생님 mean?",a:"Teacher",o:["Student","Teacher","Friend","Parent"]},
+            {q:"Which one means 'house'?",a:"집",o:["집","책","학교","물"]},
+            {q:"What does 안녕하세요 mean?",a:"Hello",o:["Goodbye","Sorry","Hello","Thank you"]}
+        ]
+    },
+
+    daily: {
+        title:"Daily Practice",
+        hint:"A little bit of everything. Choose the correct answer.",
+        questions:[
+            {q:"What does 가방 mean?",a:"Bag",o:["Bag","Book","School","Water"]},
+            {q:"Which letter makes the 'n' sound?",a:"ㄴ",o:["ㄱ","ㄴ","ㅁ","ㅂ"]},
+            {q:"What does 밥 mean?",a:"Rice / Meal",o:["Water","Bread","Rice / Meal","Milk"]},
+            {q:"Choose the correct sentence: I go home.",a:"집에 가요.",o:["집에 가요.","물을 마셔요.","책을 읽어요.","학교예요."]},
+            {q:"What does 친구 mean?",a:"Friend",o:["Teacher","Friend","Student","Family"]}
+        ]
+    }
+
+};
+
+/* GAME STATE */
+
+let currentGame = null;
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function getGameStats() {
+    return readStoredJSON("hangul_world_game_stats") || {
+        played:0,
+        points:0,
+        best:0
+    };
+}
+
+function saveGameStats(stats) {
+    localStorage.setItem("hangul_world_game_stats", JSON.stringify(stats));
+}
+
+function renderStats() {
+    const stats = getGameStats();
+
+    document.getElementById("gamesPlayed").textContent = stats.played;
+    document.getElementById("totalScore").textContent = stats.points;
+    document.getElementById("bestScore").textContent = stats.best + "%";
+}
+
+renderStats();
+
+/* START GAME */
+
+const gameOverlay = document.getElementById("gameOverlay");
+
+function startGame(gameKey) {
+    if (!games[gameKey]) return;
+
+    currentGame = games[gameKey];
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("gameTitle").textContent = currentGame.title;
+    document.getElementById("questionArea").style.display = "block";
+    document.getElementById("resultArea").style.display = "none";
+
+    gameOverlay.classList.add("show");
+
+    renderQuestion();
+}
+
+document.querySelectorAll("[data-game]").forEach(button => {
+    button.addEventListener("click", () => {
+        startGame(button.dataset.game);
+    });
+});
+
+document.getElementById("dailyButton").addEventListener("click", () => {
+    startGame("daily");
+});
+
+/* DISPLAY QUESTION */
+
+function renderQuestion() {
+    const question = currentGame.questions[currentQuestion];
+
+    answered = false;
+
+    document.getElementById("questionCount").textContent =
+        "Question " + (currentQuestion + 1) + " / " + currentGame.questions.length;
+
+    document.getElementById("questionBar").style.width =
+        (currentQuestion / currentGame.questions.length * 100) + "%";
+
+    document.getElementById("questionText").textContent = question.q;
+    document.getElementById("questionHint").textContent = currentGame.hint;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextQuestion").disabled = true;
+
+    const options = document.getElementById("answerOptions");
+    options.innerHTML = "";
+
+    question.o.forEach(option => {
+        const button = document.createElement("button");
+        button.className = "answer-option";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+            chooseAnswer(button, option, question.a);
+        });
+
+        options.appendChild(button);
+    });
+}
+
+/* ANSWER CHECK */
+
+function chooseAnswer(button, selected, correct) {
+    if (answered) return;
+
+    answered = true;
+
+    const allOptions = document.querySelectorAll(".answer-option");
+
+    allOptions.forEach(option => {
+        option.disabled = true;
+
+        if (option.textContent === correct) {
+            option.classList.add("correct");
+        }
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (selected === correct) {
+        score++;
+        feedback.textContent = "Correct! Great job ♡";
+        feedback.style.color = "#31966a";
+    } else {
+        button.classList.add("wrong");
+        feedback.textContent = "Not quite! The correct answer is " + correct;
+        feedback.style.color = "#d65b83";
+    }
+
+    document.getElementById("nextQuestion").disabled = false;
+}
+
+/* NEXT QUESTION */
+
+document.getElementById("nextQuestion").addEventListener("click", () => {
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion >= currentGame.questions.length) {
+        showResult();
+    } else {
+        renderQuestion();
+    }
+});
+
+/* RESULT */
+
+function showResult() {
+    const total = currentGame.questions.length;
+    const percent = Math.round((score / total) * 100);
+    const earnedPoints = score * 10;
+
+    document.getElementById("questionArea").style.display = "none";
+
+    document.getElementById("questionBar").style.width = "100%";
+
+    const resultArea = document.getElementById("resultArea");
+    resultArea.style.display = "block";
+
+    const stats = getGameStats();
+
+    stats.played += 1;
+    stats.points += earnedPoints;
+    stats.best = Math.max(stats.best, percent);
+
+    saveGameStats(stats);
+    renderStats();
+
+    resultArea.innerHTML = `
+        <div class="result-box">
+            <div style="font-size:42px">🏆</div>
+            <h3>${percent >= 80 ? "Excellent Work!" : percent >= 60 ? "Good Job!" : "Keep Practicing!"}</h3>
+            <div class="result-score">${percent}%</div>
+            <p>
+                You answered ${score} out of ${total} questions correctly.<br>
+                You earned ${earnedPoints} points.
+            </p>
+            <button class="next-button" id="playAgain">Play Again ↻</button>
+            <button class="close-modal" id="finishGame" style="width:100%;margin-top:10px">
+                Back to Games
+            </button>
+        </div>
+    `;
+
+    document.getElementById("playAgain").addEventListener("click", () => {
+        const gameKey = Object.keys(games).find(
+            key => games[key] === currentGame
+        );
+        startGame(gameKey);
+    });
+
+    document.getElementById("finishGame").addEventListener("click", closeGame);
+}
+
+/* CLOSE GAME */
+
+function closeGame() {
+    gameOverlay.classList.remove("show");
+}
+
+document.getElementById("closeGame").addEventListener("click", closeGame);
+
+gameOverlay.addEventListener("click", event => {
+    if (event.target === gameOverlay) {
+        closeGame();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeGame();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests | Hangul World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Jua&display=swap');
+
+:root{
+    --bg:#f7efff;
+    --surface:rgba(255,255,255,.86);
+    --solid:#fffaff;
+    --text:#39216f;
+    --muted:#8b78ad;
+    --pink:#ed72c4;
+    --purple:#9162e9;
+    --border:#e8d5fa;
+    --shadow:0 12px 35px rgba(104,65,161,.12);
+}
+body.dark{
+    --bg:#19142d;
+    --surface:rgba(42,33,66,.91);
+    --solid:#29203f;
+    --text:#f4eaff;
+    --muted:#b6a4d6;
+    --pink:#ef83cf;
+    --purple:#a98aff;
+    --border:#51416f;
+    --shadow:0 12px 35px rgba(0,0,0,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Nunito',sans-serif;
+    background:
+    radial-gradient(circle at 10% 20%,rgba(245,174,225,.3),transparent 28%),
+    radial-gradient(circle at 90% 70%,rgba(173,157,255,.2),transparent 30%),
+    var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* FLOATING HANGUL */
+
+.floating-letter{
+    position:fixed;
+    z-index:-1;
+    font-family:'Jua',sans-serif;
+    font-size:65px;
+    opacity:.13;
+    color:var(--purple);
+    animation:float 7s ease-in-out infinite;
+    pointer-events:none;
+}
+.letter-one{top:24%;left:5%}
+.letter-two{top:66%;right:7%;animation-delay:2s}
+.letter-three{top:12%;right:20%;animation-delay:4s}
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-25px) rotate(8deg)}
+}
+
+/* HEADER */
+
+.site-header{
+    width:min(1450px,94%);
+    margin:22px auto 0;
+    min-height:82px;
+    padding:12px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:25px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(18px);
+    position:relative;
+    z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:190px}
+.brand-logo{
+    width:53px;height:53px;border-radius:17px;
+    background:linear-gradient(140deg,#f8b5e7,#b99bff);
+    color:white;display:grid;place-items:center;
+    font-family:'Jua',sans-serif;font-size:25px;
+    box-shadow:0 5px 14px rgba(166,103,220,.25);
+    transform:rotate(-5deg);
+}
+.brand-name{font-size:18px;font-weight:900;line-height:1.05;letter-spacing:-.5px}
+.brand-tagline{display:block;color:var(--muted);font-size:10px;margin-top:4px;font-weight:700}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:5px;flex:1}
+.nav-link{
+    padding:11px 13px;border-radius:15px;
+    color:var(--text);font-size:13px;font-weight:800;
+    transition:.25s;white-space:nowrap;
+}
+.nav-link:hover,.nav-link.active{background:#f8d9f0;color:#b13d9a}
+body.dark .nav-link:hover,body.dark .nav-link.active{background:#49345f;color:#f4a5dd}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button{
+    border:1px solid var(--border);background:var(--solid);
+    color:var(--text);padding:10px 13px;border-radius:14px;
+    font-weight:900;font-size:12px;
+}
+.login-status{
+    background:#f8e0f3;color:#9b3b91;padding:9px 13px;
+    border-radius:14px;font-size:12px;font-weight:900;
+}
+body.dark .login-status{background:#49345f;color:#f6b6e4}
+
+/* PAGE INTRO */
+
+main{width:min(1250px,92%);margin:55px auto 50px}
+.page-heading{text-align:center;margin-bottom:38px}
+.eyebrow{
+    display:inline-block;padding:9px 17px;border-radius:30px;
+    background:var(--surface);border:1px solid var(--border);
+    color:#bd58a9;font-size:12px;font-weight:900;
+    margin-bottom:18px;
+}
+.page-heading h1{
+    font-family:'Jua',sans-serif;
+    font-size:clamp(35px,5vw,55px);
+    margin-bottom:12px;
+}
+.gradient-word{
+    background:linear-gradient(90deg,#ec65bd,#9664e9);
+    -webkit-background-clip:text;color:transparent;
+}
+.page-heading p{color:var(--muted);font-weight:700;font-size:15px}
+
+/* OVERVIEW */
+
+.overview{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:20px;
+    margin-bottom:35px;
+}
+.welcome-panel,.result-panel{
+    padding:25px;
+    border-radius:23px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+.welcome-panel h2,.result-panel h2{
+    font-family:'Jua',sans-serif;
+    font-size:23px;margin-bottom:9px;
+}
+.welcome-panel p,.result-panel p{
+    color:var(--muted);font-size:13px;line-height:1.8;
+}
+.welcome-symbol{
+    font-family:'Jua',sans-serif;
+    font-size:35px;color:var(--purple);
+    margin-bottom:8px;
+}
+.result-number{
+    font-family:'Jua',sans-serif;
+    font-size:37px;color:var(--purple);
+    margin:5px 0;
+}
+.result-details{
+    display:flex;gap:20px;margin-top:14px;
+    flex-wrap:wrap;
+}
+.result-details span{
+    font-size:11px;color:var(--muted);font-weight:900;
+}
+
+/* TEST CARDS */
+
+.section-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:20px;
+}
+.section-title h2{font-family:'Jua',sans-serif;font-size:25px}
+.section-title span{font-size:12px;color:var(--muted);font-weight:800}
+.test-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+.test-card{
+    padding:24px;
+    border-radius:24px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    transition:.25s;
+    position:relative;
+    overflow:hidden;
+}
+.test-card:hover{transform:translateY(-5px)}
+.test-icon{
+    width:65px;height:65px;
+    border-radius:21px;
+    display:grid;place-items:center;
+    font-family:'Jua',sans-serif;
+    font-size:29px;
+    background:linear-gradient(140deg,#f7b5e2,#b6a0fa);
+    margin-bottom:16px;
+}
+.test-card h3{font-family:'Jua',sans-serif;font-size:21px;margin-bottom:7px}
+.test-card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}
+.test-meta{
+    display:flex;gap:18px;flex-wrap:wrap;
+    margin:17px 0 14px;
+}
+.test-meta span{font-size:11px;font-weight:900;color:var(--muted)}
+.start-button{
+    width:100%;border:0;border-radius:13px;
+    padding:12px;color:white;font-weight:900;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    transition:.2s;
+}
+.start-button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+
+/* TEST GUIDELINES */
+
+.guidelines{
+    margin-top:35px;
+    padding:25px;
+    border-radius:24px;
+    background:linear-gradient(110deg,rgba(244,194,230,.65),rgba(205,190,255,.65));
+    border:1px solid var(--border);
+}
+body.dark .guidelines{background:linear-gradient(110deg,#49304f,#39305d)}
+.guidelines h3{font-family:'Jua',sans-serif;font-size:21px;margin-bottom:14px}
+.guideline-list{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.guideline-item{
+    display:flex;align-items:flex-start;gap:10px;
+    font-size:12px;font-weight:800;line-height:1.7;
+}
+.guideline-item span{font-size:20px}
+
+/* EXAM MODAL */
+
+.modal-overlay{
+    display:none;position:fixed;inset:0;
+    background:rgba(30,18,55,.62);
+    backdrop-filter:blur(7px);
+    z-index:100;align-items:center;justify-content:center;padding:18px;
+}
+.modal-overlay.show{display:flex}
+.exam-modal{
+    width:min(590px,100%);max-height:90vh;overflow-y:auto;
+    padding:29px;border-radius:27px;
+    background:var(--solid);border:1px solid var(--border);
+    box-shadow:0 20px 70px rgba(0,0,0,.2);
+    animation:modalIn .25s ease;
+}
+@keyframes modalIn{
+    from{opacity:0;transform:translateY(15px) scale(.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-top{
+    display:flex;justify-content:space-between;
+    align-items:center;margin-bottom:20px;
+}
+.modal-top h2{font-family:'Jua',sans-serif;font-size:24px}
+.close-modal{
+    width:35px;height:35px;border-radius:12px;
+    border:1px solid var(--border);
+    background:transparent;color:var(--text);
+}
+.exam-progress{
+    width:100%;height:8px;background:var(--border);
+    border-radius:20px;overflow:hidden;margin-bottom:17px;
+}
+.exam-progress div{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#ed72c4,#9865e9);
+    transition:.3s;
+}
+.exam-topline{
+    display:flex;justify-content:space-between;
+    font-size:12px;color:var(--muted);font-weight:900;
+}
+.question{
+    font-family:'Jua',sans-serif;
+    font-size:27px;text-align:center;
+    line-height:1.5;margin:27px 0 10px;
+}
+.question-hint{
+    color:var(--muted);font-size:12px;
+    text-align:center;margin-bottom:22px;
+}
+.options{display:grid;gap:10px}
+.option{
+    padding:14px 15px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:14px;color:var(--text);
+    font-weight:800;text-align:left;transition:.2s;
+}
+.option:hover{border-color:var(--purple);background:rgba(166,125,230,.1)}
+.option.correct{background:#dff5e8;border-color:#72c99a;color:#276b49}
+.option.wrong{background:#ffe5ec;border-color:#f0a0b7;color:#a33c5c}
+.option:disabled{cursor:default}
+.answer-feedback{
+    min-height:25px;text-align:center;
+    font-size:13px;font-weight:900;margin-top:15px;
+}
+.exam-next{
+    width:100%;padding:14px;border:0;border-radius:14px;
+    color:white;font-weight:900;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    margin-top:16px;
+}
+.exam-next:disabled{opacity:.45;cursor:not-allowed}
+
+/* RESULTS */
+
+.final-result{text-align:center;padding:15px 5px}
+.final-result .trophy{font-size:43px}
+.final-result h3{font-family:'Jua',sans-serif;font-size:25px;margin-top:10px}
+.final-percent{
+    font-family:'Jua',sans-serif;
+    font-size:61px;color:var(--purple);margin:12px 0;
+}
+.final-result p{font-size:13px;color:var(--muted);line-height:1.8}
+.result-status{
+    display:inline-block;margin:15px 0;
+    padding:8px 17px;border-radius:30px;
+    background:#dff5e8;color:#327b55;
+    font-size:12px;font-weight:900;
+}
+.result-status.failed{background:#ffe5ec;color:#a33c5c}
+
+/* FOOTER */
+
+footer{
+    width:min(1450px,94%);margin:0 auto 20px;
+    border-radius:22px;padding:19px 25px;
+    background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;color:var(--muted);font-size:12px;font-weight:800;
+}
+footer strong{color:var(--text)}
+
+@media(max-width:1050px){
+    .site-header{flex-wrap:wrap}
+    .main-nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+}
+@media(max-width:760px){
+    .site-header{width:94%;padding:12px;border-radius:20px}
+    .brand{min-width:auto}
+    .brand-name{font-size:15px}
+    .nav-link{padding:9px 11px;font-size:12px}
+    .overview{grid-template-columns:1fr}
+    .guideline-list{grid-template-columns:1fr}
+    footer{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+    .test-grid{grid-template-columns:1fr}
+    .brand-tagline{display:none}
+    .brand-logo{width:43px;height:43px}
+    .brand-name{font-size:13px}
+    .login-status{display:none}
+    main{margin-top:35px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-letter letter-one">가</div>
+<div class="floating-letter letter-two">한</div>
+<div class="floating-letter letter-three">글</div>
+
+<header class="site-header">
+    <a href="index.html" class="brand">
+        <div class="brand-logo">한글</div>
+        <div>
+            <div class="brand-name">HANGUL<br>WORLD</div>
+            <span class="brand-tagline">Learn Korean your way ♡</span>
+        </div>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">⌂ Home</a>
+        <a href="lessons.html" class="nav-link">▣ Lessons</a>
+        <a href="games.html" class="nav-link">♧ Games</a>
+        <a href="tests.html" class="nav-link active">♜ Tests</a>
+        <a href="progress.html" class="nav-link">▥ Progress</a>
+        <a href="about.html" class="nav-link">ⓘ About</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="language-button" id="languageButton">🇰🇷 EN⌄</button>
+        <span class="login-status" id="headerGreeting"></span>
+    </div>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <div class="eyebrow">✦ TEST YOUR KNOWLEDGE ✦</div>
+        <h1>Ready for the <span class="gradient-word">Challenge?</span></h1>
+        <p>Check what you have learned and see how much you have improved.</p>
+    </section>
+
+    <section class="overview">
+        <div class="welcome-panel">
+            <div class="welcome-symbol">시험 · TEST</div>
+            <h2>Your Korean Checkpoint</h2>
+            <p>
+                Take a test after studying. Each test includes five questions.
+                You need at least 60% to pass. Read each question carefully
+                before selecting your answer.
+            </p>
+        </div>
+
+        <div class="result-panel">
+            <h2>Your Test Record</h2>
+            <div class="result-number" id="testCount">0</div>
+            <p>Tests completed</p>
+            <div class="result-details">
+                <span>Best score: <strong id="bestResult">0%</strong></span>
+                <span>Passed: <strong id="passedCount">0</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Choose Your Test ♡</h2>
+            <span>4 Test Categories</span>
+        </div>
+
+        <div class="test-grid">
+
+            <article class="test-card">
+                <div class="test-icon">가</div>
+                <h3>Hangul Test</h3>
+                <p>Check your knowledge of Korean consonants, vowels and their sounds.</p>
+                <div class="test-meta">
+                    <span>5 Questions</span>
+                    <span>Beginner</span>
+                    <span>60% to Pass</span>
+                </div>
+                <button class="start-button" data-test="hangul">Start Test →</button>
+            </article>
+
+            <article class="test-card">
+                <div class="test-icon">📚</div>
+                <h3>Vocabulary Test</h3>
+                <p>Test your understanding of everyday Korean words and meanings.</p>
+                <div class="test-meta">
+                    <span>5 Questions</span>
+                    <span>Beginner</span>
+                    <span>60% to Pass</span>
+                </div>
+                <button class="start-button" data-test="vocabulary">Start Test →</button>
+            </article>
+
+            <article class="test-card">
+                <div class="test-icon">💬</div>
+                <h3>Sentence Test</h3>
+                <p>Complete Korean sentences and choose the correct expressions.</p>
+                <div class="test-meta">
+                    <span>5 Questions</span>
+                    <span>Beginner</span>
+                    <span>60% to Pass</span>
+                </div>
+                <button class="start-button" data-test="sentence">Start Test →</button>
+            </article>
+
+            <article class="test-card">
+                <div class="test-icon">🏆</div>
+                <h3>Mixed Challenge</h3>
+                <p>A combination of Hangul, vocabulary and sentence questions.</p>
+                <div class="test-meta">
+                    <span>5 Questions</span>
+                    <span>Mixed Skills</span>
+                    <span>60% to Pass</span>
+                </div>
+                <button class="start-button" data-test="mixed">Start Test →</button>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="guidelines">
+        <h3>Before You Start ♡</h3>
+        <div class="guideline-list">
+            <div class="guideline-item">
+                <span>①</span>
+                <p>Each test contains five multiple-choice questions.</p>
+            </div>
+            <div class="guideline-item">
+                <span>②</span>
+                <p>You need three correct answers out of five to pass.</p>
+            </div>
+            <div class="guideline-item">
+                <span>③</span>
+                <p>Your test results are saved automatically in this browser.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div>♡ <strong>HANGUL WORLD</strong> · Learn · Practice · Achieve ♡</div>
+    <div>Designed & Developed by <strong>Haniyeh</strong> ♡</div>
+</footer>
+
+<!-- TEST MODAL -->
+
+<div class="modal-overlay" id="testOverlay">
+    <div class="exam-modal">
+
+        <div class="modal-top">
+            <h2 id="testTitle">Hangul Test</h2>
+            <button class="close-modal" id="closeTest">✕</button>
+        </div>
+
+        <div class="exam-progress">
+            <div id="examBar"></div>
+        </div>
+
+        <div id="questionArea">
+            <div class="exam-topline">
+                <span id="questionNumber">Question 1 / 5</span>
+                <span>Passing score: 60%</span>
+            </div>
+
+            <div class="question" id="questionText"></div>
+            <div class="question-hint" id="questionHint"></div>
+            <div class="options" id="answerOptions"></div>
+            <div class="answer-feedback" id="answerFeedback"></div>
+            <button class="exam-next" id="nextQuestion" disabled>Next Question →</button>
+        </div>
+
+        <div id="resultArea" style="display:none"></div>
+
+    </div>
+</div>
+
+<script>
+/* LOGIN PROTECTION */
+
+function readJSON(key, fallback){
+    try{
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    }catch(error){
+        return fallback;
+    }
+}
+
+const user = readJSON("hangul_world_user", null);
+
+if(!user || !user.name){
+    alert("Please log in first to access the tests.");
+    window.location.replace("index.html");
+}
+
+/* SHARED SETTINGS */
+
+document.body.classList.toggle(
+    "dark",
+    localStorage.getItem("hangul_world_theme") === "dark"
+);
+
+const languageButton = document.getElementById("languageButton");
+let language = localStorage.getItem("hangul_world_language") || "EN";
+
+function updateLanguageButton(){
+    languageButton.textContent =
+        language === "EN" ? "🇰🇷 EN⌄" : "🇰🇷 한국어⌄";
+}
+
+updateLanguageButton();
+
+languageButton.addEventListener("click",()=>{
+    language = language === "EN" ? "KR" : "EN";
+    localStorage.setItem("hangul_world_language",language);
+    updateLanguageButton();
+});
+
+if(user && user.name){
+    document.getElementById("headerGreeting").textContent = "Hi, " + user.name;
+}
+
+/* TEST DATABASE */
+
+const testData = {
+
+    hangul:{
+        title:"Hangul Test",
+        hint:"Choose the correct answer.",
+        questions:[
+            {q:"Which consonant has the 'n' sound?",a:"ㄴ",o:["ㄱ","ㄴ","ㅁ","ㅂ"]},
+            {q:"What is the usual sound of ㅏ?",a:"a",o:["o","a","u","eo"]},
+            {q:"Which character has the 'm' sound?",a:"ㅁ",o:["ㅅ","ㄷ","ㅁ","ㄱ"]},
+            {q:"Which vowel has the 'o' sound?",a:"ㅗ",o:["ㅜ","ㅣ","ㅗ","ㅏ"]},
+            {q:"Which consonant has the 's' sound?",a:"ㅅ",o:["ㅅ","ㄴ","ㄹ","ㅂ"]}
+        ]
+    },
+
+    vocabulary:{
+        title:"Vocabulary Test",
+        hint:"Choose the correct meaning of the Korean word.",
+        questions:[
+            {q:"학교",a:"School",o:["School","Hospital","Market","Home"]},
+            {q:"친구",a:"Friend",o:["Teacher","Friend","Student","Parent"]},
+            {q:"책",a:"Book",o:["Bag","Book","Pencil","Chair"]},
+            {q:"물",a:"Water",o:["Milk","Coffee","Water","Juice"]},
+            {q:"음식",a:"Food",o:["Food","Room","Window","Clothes"]}
+        ]
+    },
+
+    sentence:{
+        title:"Sentence Test",
+        hint:"Choose the correct word to complete the sentence.",
+        questions:[
+            {q:"저는 학생____.",a:"이에요",o:["이에요","가요","먹어요","마셔요"]},
+            {q:"물을 ____.",a:"마셔요",o:["읽어요","마셔요","자요","써요"]},
+            {q:"학교에 ____.",a:"가요",o:["가요","먹어요","마셔요","읽어요"]},
+            {q:"책을 ____.",a:"읽어요",o:["자요","읽어요","가요","와요"]},
+            {q:"친구를 ____.",a:"만나요",o:["만나요","먹어요","마셔요","있어요"]}
+        ]
+    },
+
+    mixed:{
+        title:"Mixed Challenge",
+        hint:"Choose the best answer.",
+        questions:[
+            {q:"What does 선생님 mean?",a:"Teacher",o:["Teacher","Student","Friend","Parent"]},
+            {q:"Which character has the 'n' sound?",a:"ㄴ",o:["ㄱ","ㄴ","ㅁ","ㅂ"]},
+            {q:"How do you say 'Hello' in Korean?",a:"안녕하세요",o:["감사합니다","안녕하세요","죄송합니다","괜찮아요"]},
+            {q:"Choose the correct sentence: I read a book.",a:"책을 읽어요.",o:["책을 읽어요.","물을 마셔요.","학교에 가요.","집에 있어요."]},
+            {q:"What does 집 mean?",a:"Home",o:["School","Home","Book","Water"]}
+        ]
+    }
+};
+
+/* TEST RECORDS */
+
+function getRecords(){
+    return readJSON("hangul_world_test_records",{
+        total:0,
+        passed:0,
+        best:0,
+        history:[]
+    });
+}
+
+function saveRecords(records){
+    localStorage.setItem("hangul_world_test_records",JSON.stringify(records));
+}
+
+function renderRecords(){
+    const records = getRecords();
+
+    document.getElementById("testCount").textContent = records.total;
+    document.getElementById("passedCount").textContent = records.passed;
+    document.getElementById("bestResult").textContent = records.best + "%";
+}
+
+renderRecords();
+
+/* TEST STATE */
+
+let currentTestKey = "";
+let currentTest = null;
+let questionIndex = 0;
+let correctAnswers = 0;
+let answered = false;
+
+const overlay = document.getElementById("testOverlay");
+const questionArea = document.getElementById("questionArea");
+const resultArea = document.getElementById("resultArea");
+
+/* START */
+
+document.querySelectorAll("[data-test]").forEach(button=>{
+    button.addEventListener("click",()=>{
+        startTest(button.dataset.test);
+    });
+});
+
+function startTest(key){
+    if(!testData[key]) return;
+
+    currentTestKey = key;
+    currentTest = testData[key];
+    questionIndex = 0;
+    correctAnswers = 0;
+
+    document.getElementById("testTitle").textContent = currentTest.title;
+    questionArea.style.display = "block";
+    resultArea.style.display = "none";
+
+    overlay.classList.add("show");
+    renderQuestion();
+}
+
+/* QUESTION */
+
+function renderQuestion(){
+    const question = currentTest.questions[questionIndex];
+
+    answered = false;
+
+    document.getElementById("questionNumber").textContent =
+        "Question " + (questionIndex + 1) + " / " + currentTest.questions.length;
+
+    document.getElementById("examBar").style.width =
+        (questionIndex / currentTest.questions.length * 100) + "%";
+
+    document.getElementById("questionText").textContent = question.q;
+    document.getElementById("questionHint").textContent = currentTest.hint;
+    document.getElementById("answerFeedback").textContent = "";
+    document.getElementById("nextQuestion").disabled = true;
+
+    const options = document.getElementById("answerOptions");
+    options.innerHTML = "";
+
+    question.o.forEach(answer=>{
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = answer;
+
+        button.addEventListener("click",()=>{
+            selectAnswer(button,answer,question.a);
+        });
+
+        options.appendChild(button);
+    });
+}
+
+/* ANSWER */
+
+function selectAnswer(button,selected,correct){
+    if(answered) return;
+
+    answered = true;
+
+    document.querySelectorAll(".option").forEach(option=>{
+        option.disabled = true;
+
+        if(option.textContent === correct){
+            option.classList.add("correct");
+        }
+    });
+
+    const feedback = document.getElementById("answerFeedback");
+
+    if(selected === correct){
+        correctAnswers++;
+        feedback.textContent = "Correct answer! ♡";
+        feedback.style.color = "#31966a";
+    }else{
+        button.classList.add("wrong");
+        feedback.textContent = "The correct answer is: " + correct;
+        feedback.style.color = "#d65b83";
+    }
+
+    document.getElementById("nextQuestion").disabled = false;
+}
+
+/* NEXT */
+
+document.getElementById("nextQuestion").addEventListener("click",()=>{
+    if(!answered) return;
+
+    questionIndex++;
+
+    if(questionIndex < currentTest.questions.length){
+        renderQuestion();
+    }else{
+        showResult();
+    }
+});
+
+/* SAVE AND SHOW RESULT */
+
+function showResult(){
+    const total = currentTest.questions.length;
+    const percent = Math.round((correctAnswers / total) * 100);
+    const passed = percent >= 60;
+
+    questionArea.style.display = "none";
+    document.getElementById("examBar").style.width = "100%";
+    resultArea.style.display = "block";
+
+    const records = getRecords();
+
+    records.total++;
+    if(passed) records.passed++;
+    records.best = Math.max(records.best,percent);
+
+    records.history.push({
+        test:currentTestKey,
+        score:percent,
+        correct:correctAnswers,
+        total:total,
+        passed:passed,
+        date:new Date().toISOString()
+    });
+
+    saveRecords(records);
+    renderRecords();
+
+    resultArea.innerHTML = `
+        <div class="final-result">
+            <div class="trophy">${passed ? "🏆" : "📖"}</div>
+            <h3>${passed ? "You Passed!" : "Keep Practicing!"}</h3>
+            <div class="final-percent">${percent}%</div>
+            <p>
+                You answered ${correctAnswers} out of ${total} questions correctly.<br>
+                ${passed
+                    ? "Good work! You reached the passing score."
+                    : "You need at least 60% to pass. Review your lessons and try again."}
+            </p>
+            <span class="result-status ${passed ? "" : "failed"}">
+                ${passed ? "PASSED" : "NOT PASSED"}
+            </span>
+            <button class="exam-next" id="retryTest">Try Again ↻</button>
+            <button class="close-modal" id="backToTests" style="width:100%;margin-top:10px">
+                Back to Tests
+            </button>
+        </div>
+    `;
+
+    document.getElementById("retryTest").addEventListener("click",()=>{
+        startTest(currentTestKey);
+    });
+
+    document.getElementById("backToTests").addEventListener("click",closeTest);
+}
+
+/* CLOSE */
+
+function closeTest(){
+    overlay.classList.remove("show");
+}
+
+document.getElementById("closeTest").addEventListener("click",closeTest);
+
+overlay.addEventListener("click",event=>{
+    if(event.target === overlay) closeTest();
+});
+
+document.addEventListener("keydown",event=>{
+    if(event.key === "Escape") closeTest();
+});
+</script>
+
+</body>
+</html>

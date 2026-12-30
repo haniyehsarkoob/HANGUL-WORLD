@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lessons | Hangul World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Jua&display=swap');
+
+:root {
+    --bg:#f7efff;
+    --surface:rgba(255,255,255,.86);
+    --solid:#fffaff;
+    --text:#39216f;
+    --muted:#8b78ad;
+    --pink:#ed72c4;
+    --purple:#9162e9;
+    --border:#e8d5fa;
+    --shadow:0 12px 35px rgba(104,65,161,.12);
+}
+
+body.dark {
+    --bg:#19142d;
+    --surface:rgba(42,33,66,.91);
+    --solid:#29203f;
+    --text:#f4eaff;
+    --muted:#b6a4d6;
+    --pink:#ef83cf;
+    --purple:#a98aff;
+    --border:#51416f;
+    --shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Nunito',sans-serif;
+    background:
+    radial-gradient(circle at 10% 20%,rgba(245,174,225,.3),transparent 28%),
+    radial-gradient(circle at 90% 70%,rgba(173,157,255,.2),transparent 30%),
+    var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* FLOATING HANGUL */
+
+.floating-letter{
+    position:fixed;
+    z-index:-1;
+    font-family:'Jua',sans-serif;
+    font-size:65px;
+    opacity:.13;
+    color:var(--purple);
+    animation:float 7s ease-in-out infinite;
+    pointer-events:none;
+}
+.letter-one{top:24%;left:5%}
+.letter-two{top:66%;right:7%;animation-delay:2s}
+.letter-three{top:12%;right:20%;animation-delay:4s}
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-25px) rotate(8deg)}
+}
+
+/* HEADER - SAME DESIGN AS INDEX */
+
+.site-header{
+    width:min(1450px,94%);
+    margin:22px auto 0;
+    min-height:82px;
+    padding:12px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:25px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(18px);
+    position:relative;
+    z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:190px}
+.brand-logo{
+    width:53px;height:53px;border-radius:17px;
+    background:linear-gradient(140deg,#f8b5e7,#b99bff);
+    color:white;display:grid;place-items:center;
+    font-family:'Jua',sans-serif;font-size:25px;
+    box-shadow:0 5px 14px rgba(166,103,220,.25);
+    transform:rotate(-5deg);
+}
+.brand-name{font-size:18px;font-weight:900;line-height:1.05;letter-spacing:-.5px}
+.brand-tagline{display:block;color:var(--muted);font-size:10px;margin-top:4px;font-weight:700}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:5px;flex:1}
+.nav-link{
+    padding:11px 13px;border-radius:15px;
+    color:var(--text);font-size:13px;font-weight:800;
+    transition:.25s;white-space:nowrap;
+}
+.nav-link:hover,.nav-link.active{background:#f8d9f0;color:#b13d9a}
+body.dark .nav-link:hover,body.dark .nav-link.active{background:#49345f;color:#f4a5dd}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button{
+    border:1px solid var(--border);background:var(--solid);
+    color:var(--text);padding:10px 13px;border-radius:14px;
+    font-weight:900;font-size:12px;
+}
+.login-status{
+    background:#f8e0f3;color:#9b3b91;padding:9px 13px;
+    border-radius:14px;font-size:12px;font-weight:900;
+}
+body.dark .login-status{background:#49345f;color:#f6b6e4}
+
+/* PAGE CONTENT */
+
+main{width:min(1250px,92%);margin:55px auto 50px}
+
+.page-heading{text-align:center;margin-bottom:38px}
+.eyebrow{
+    display:inline-block;padding:9px 17px;border-radius:30px;
+    background:var(--surface);border:1px solid var(--border);
+    color:#bd58a9;font-size:12px;font-weight:900;
+    margin-bottom:18px;
+}
+.page-heading h1{
+    font-family:'Jua',sans-serif;
+    font-size:clamp(35px,5vw,55px);
+    margin-bottom:12px;
+}
+.gradient-word{
+    background:linear-gradient(90deg,#ec65bd,#9664e9);
+    -webkit-background-clip:text;color:transparent;
+}
+.page-heading p{color:var(--muted);font-weight:700;font-size:15px}
+
+/* PROGRESS */
+
+.progress-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    padding:22px 25px;
+    border-radius:23px;
+    margin-bottom:35px;
+}
+.progress-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:13px}
+.progress-top strong{font-size:14px}
+.progress-top span{color:var(--purple);font-weight:900}
+.progress-track{
+    width:100%;height:12px;background:var(--border);
+    border-radius:20px;overflow:hidden;
+}
+.progress-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#ed72c4,#9865e9);
+    border-radius:20px;transition:width .4s;
+}
+.progress-caption{font-size:11px;color:var(--muted);margin-top:10px;font-weight:700}
+
+/* CHAPTERS */
+
+.section-title{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:18px;gap:10px;
+}
+.section-title h2{font-family:'Jua',sans-serif;font-size:25px}
+.section-title span{font-size:12px;color:var(--muted);font-weight:800}
+
+.chapter-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.chapter-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:23px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+    transition:.25s;
+}
+.chapter-card:hover{transform:translateY(-5px)}
+.chapter-card.locked{opacity:.7}
+.chapter-number{
+    position:absolute;top:17px;right:17px;
+    width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#f1ddff;color:#8655ce;
+    font-size:12px;font-weight:900;
+}
+.chapter-art{
+    width:76px;height:76px;border-radius:23px;
+    display:grid;place-items:center;
+    font-size:38px;margin-bottom:18px;
+    background:linear-gradient(140deg,#f9c5e9,#c8b7ff);
+}
+.chapter-card h3{font-family:'Jua',sans-serif;font-size:21px;margin-bottom:5px}
+.korean-title{font-size:13px;color:var(--muted);font-weight:800;margin-bottom:13px}
+.chapter-description{font-size:13px;line-height:1.7;color:var(--muted);min-height:44px}
+.chapter-meta{
+    display:flex;justify-content:space-between;
+    font-size:11px;font-weight:900;color:var(--muted);
+    margin:17px 0 13px;
+}
+.chapter-button{
+    width:100%;border:none;border-radius:13px;
+    padding:12px;color:white;font-weight:900;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    transition:.2s;
+}
+.chapter-button:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.chapter-button:disabled{
+    background:var(--border);color:var(--muted);
+    cursor:not-allowed;transform:none;
+}
+.chapter-card.completed .chapter-number{background:#d9f5e5;color:#33875b}
+
+/* DAILY WORD */
+
+.daily-word{
+    margin-top:35px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:24px 27px;
+    background:linear-gradient(110deg,rgba(244,194,230,.65),rgba(205,190,255,.65));
+    border:1px solid var(--border);
+    border-radius:24px;
+}
+body.dark .daily-word{background:linear-gradient(110deg,#49304f,#39305d)}
+.daily-word h3{font-family:'Jua',sans-serif;font-size:20px;margin-bottom:5px}
+.daily-word p{font-size:12px;color:var(--muted);font-weight:700}
+.daily-korean{font-family:'Jua',sans-serif;font-size:38px;color:var(--purple)}
+
+/* LESSON MODAL */
+
+.modal-overlay{
+    display:none;position:fixed;inset:0;
+    background:rgba(30,18,55,.58);backdrop-filter:blur(7px);
+    z-index:100;align-items:center;justify-content:center;padding:18px;
+}
+.modal-overlay.show{display:flex}
+.lesson-modal{
+    width:min(550px,100%);max-height:88vh;overflow-y:auto;
+    padding:30px;border-radius:27px;
+    background:var(--solid);border:1px solid var(--border);
+    box-shadow:0 20px 70px rgba(0,0,0,.2);
+    animation:modalIn .25s ease;
+}
+@keyframes modalIn{
+    from{opacity:0;transform:translateY(15px) scale(.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-top h2{font-family:'Jua',sans-serif;font-size:25px}
+.close-modal{
+    width:35px;height:35px;border-radius:12px;
+    border:1px solid var(--border);background:transparent;color:var(--text);
+}
+.lesson-item{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:15px;margin-bottom:10px;
+    border:1px solid var(--border);border-radius:16px;
+    background:var(--surface);
+}
+.lesson-item strong{display:block;font-size:14px}
+.lesson-item small{color:var(--muted);font-size:11px}
+.lesson-item button{
+    border:none;background:var(--purple);color:white;
+    padding:9px 13px;border-radius:11px;font-size:11px;font-weight:900;
+}
+.lesson-item button:disabled{background:var(--border);color:var(--muted)}
+.word-view{text-align:center;padding:20px 10px}
+.word-view .korean{font-family:'Jua',sans-serif;font-size:55px;color:var(--purple)}
+.word-view .meaning{font-size:19px;font-weight:900;margin:10px}
+.word-view .example{color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}
+.complete-button{
+    width:100%;padding:14px;border:none;border-radius:14px;
+    background:linear-gradient(110deg,#ed72c4,#9865e9);
+    color:white;font-weight:900;margin-top:20px;
+}
+
+/* FOOTER */
+
+footer{
+    width:min(1450px,94%);margin:0 auto 20px;
+    border-radius:22px;padding:19px 25px;
+    background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;color:var(--muted);font-size:12px;font-weight:800;
+}
+footer strong{color:var(--text)}
+
+@media(max-width:1050px){
+    .site-header{flex-wrap:wrap}
+    .main-nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+}
+@media(max-width:760px){
+    .site-header{width:94%;padding:12px;border-radius:20px}
+    .brand{min-width:auto}
+    .brand-name{font-size:15px}
+    .main-nav{gap:2px}
+    .nav-link{padding:9px 11px;font-size:12px}
+    .chapter-grid{grid-template-columns:repeat(2,1fr)}
+    .daily-word{flex-direction:column;text-align:center}
+    footer{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+    .chapter-grid{grid-template-columns:1fr}
+    .brand-tagline{display:none}
+    .brand-logo{width:43px;height:43px}
+    .brand-name{font-size:13px}
+    .login-status{display:none}
+    main{margin-top:35px}
+    .progress-panel{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-letter letter-one">가</div>
+<div class="floating-letter letter-two">한</div>
+<div class="floating-letter letter-three">글</div>
+
+<!-- SAME HEADER AS INDEX -->
+<header class="site-header">
+
+    <a href="index.html" class="brand">
+        <div class="brand-logo">한글</div>
+        <div>
+            <div class="brand-name">HANGUL<br>WORLD</div>
+            <span class="brand-tagline">Learn Korean your way ♡</span>
+        </div>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">⌂ Home</a>
+        <a href="lessons.html" class="nav-link active">▣ Lessons</a>
+        <a href="games.html" class="nav-link">♧ Games</a>
+        <a href="tests.html" class="nav-link">♜ Tests</a>
+        <a href="progress.html" class="nav-link">▥ Progress</a>
+        <a href="about.html" class="nav-link">ⓘ About</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="language-button" id="languageButton">🇰🇷 EN⌄</button>
+        <span class="login-status" id="headerGreeting"></span>
+    </div>
+
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <div class="eyebrow">✦ YOUR KOREAN ADVENTURE ✦</div>
+        <h1>Choose Your <span class="gradient-word">Lesson</span></h1>
+        <p>Step by step, learn new words and build your Korean confidence.</p>
+    </section>
+
+    <section class="progress-panel">
+        <div class="progress-top">
+            <strong>Your Learning Progress</strong>
+            <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-caption" id="progressCaption">Complete your first chapter to begin your journey!</p>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Learning Chapters ♡</h2>
+            <span>5 Chapters · Beginner Level</span>
+        </div>
+
+        <div class="chapter-grid" id="chapterGrid">
+
+            <article class="chapter-card" data-chapter="0">
+                <span class="chapter-number">01</span>
+                <div class="chapter-art">🏫</div>
+                <h3>School Life</h3>
+                <p class="korean-title">학교 생활</p>
+                <p class="chapter-description">Learn useful Korean words about school, classes and everyday study life.</p>
+                <div class="chapter-meta"><span>10 Words</span><span>Beginner</span></div>
+                <button class="chapter-button">Start Lesson →</button>
+            </article>
+
+            <article class="chapter-card locked" data-chapter="1">
+                <span class="chapter-number">02</span>
+                <div class="chapter-art">🏠</div>
+                <h3>My Home</h3>
+                <p class="korean-title">우리 집</p>
+                <p class="chapter-description">Discover words for rooms, furniture and things around your home.</p>
+                <div class="chapter-meta"><span>10 Words</span><span>Beginner</span></div>
+                <button class="chapter-button" disabled>🔒 Locked</button>
+            </article>
+
+            <article class="chapter-card locked" data-chapter="2">
+                <span class="chapter-number">03</span>
+                <div class="chapter-art">🛁</div>
+                <h3>Bathroom</h3>
+                <p class="korean-title">욕실</p>
+                <p class="chapter-description">Learn the names of personal care items and bathroom essentials.</p>
+                <div class="chapter-meta"><span>10 Words</span><span>Beginner</span></div>
+                <button class="chapter-button" disabled>🔒 Locked</button>
+            </article>
+
+            <article class="chapter-card locked" data-chapter="3">
+                <span class="chapter-number">04</span>
+                <div class="chapter-art">🍜</div>
+                <h3>Food & Drinks</h3>
+                <p class="korean-title">음식과 음료</p>
+                <p class="chapter-description">Explore Korean food, drinks and useful restaurant vocabulary.</p>
+                <div class="chapter-meta"><span>10 Words</span><span>Beginner</span></div>
+                <button class="chapter-button" disabled>🔒 Locked</button>
+            </article>
+
+            <article class="chapter-card locked" data-chapter="4">
+                <span class="chapter-number">05</span>
+                <div class="chapter-art">🛍️</div>
+                <h3>Shopping</h3>
+                <p class="korean-title">쇼핑</p>
+                <p class="chapter-description">Practice shopping vocabulary, prices and useful expressions.</p>
+                <div class="chapter-meta"><span>10 Words</span><span>Beginner</span></div>
+                <button class="chapter-button" disabled>🔒 Locked</button>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="daily-word">
+        <div>
+            <h3>Today's Korean Word ♡</h3>
+            <p>Learn a new word every day and grow your vocabulary.</p>
+            <p style="margin-top:8px">학교 · hakgyo · School</p>
+        </div>
+        <div class="daily-korean">학교</div>
+    </section>
+
+</main>
+
+<footer>
+    <div>♡ <strong>HANGUL WORLD</strong> · Learn · Practice · Achieve ♡</div>
+    <div>Designed & Developed by <strong>Haniyeh</strong> ♡</div>
+</footer>
+
+<!-- CHAPTER MODAL -->
+<div class="modal-overlay" id="chapterModal">
+    <div class="lesson-modal">
+        <div class="modal-top">
+            <h2 id="modalTitle">School Life</h2>
+            <button class="close-modal" id="closeModal">✕</button>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:20px">
+            Learn these words one by one. Select a word to see its meaning and example.
+        </p>
+        <div id="lessonList"></div>
+    </div>
+</div>
+
+<!-- WORD DETAIL MODAL -->
+<div class="modal-overlay" id="wordModal">
+    <div class="lesson-modal">
+        <div class="modal-top">
+            <h2>Word Practice</h2>
+            <button class="close-modal" id="closeWordModal">✕</button>
+        </div>
+        <div class="word-view">
+            <div class="korean" id="wordKorean">학교</div>
+            <div class="meaning" id="wordMeaning">School</div>
+            <div class="example" id="wordExample">
+                저는 학교에 가요.<br>
+                I go to school.
+            </div>
+        </div>
+        <button class="complete-button" id="markWordButton">I Learned This Word ✓</button>
+    </div>
+</div>
+
+<script>
+/* ACCESS PROTECTION */
+
+const user = JSON.parse(localStorage.getItem("hangul_world_user") || "null");
+
+if (!user) {
+    alert("Please log in first to access Lessons!");
+    window.location.replace("index.html");
+}
+
+/* HEADER SETTINGS */
+
+const savedTheme = localStorage.getItem("hangul_world_theme") || "light";
+document.body.classList.toggle("dark", savedTheme === "dark");
+
+const languageButton = document.getElementById("languageButton");
+let language = localStorage.getItem("hangul_world_language") || "EN";
+
+function updateLanguageButton() {
+    languageButton.textContent =
+        language === "EN" ? "🇰🇷 EN⌄" : "🇰🇷 한국어⌄";
+}
+updateLanguageButton();
+
+languageButton.addEventListener("click", () => {
+    language = language === "EN" ? "KR" : "EN";
+    localStorage.setItem("hangul_world_language", language);
+    updateLanguageButton();
+});
+
+if (user) {
+    document.getElementById("headerGreeting").textContent = "Hi, " + user.name;
+}
+
+/* CHAPTER DATA */
+
+const chapters = [
+    {
+        title:"School Life",
+        words:[
+            ["학교","School","저는 학교에 가요.","I go to school."],
+            ["학생","Student","저는 학생이에요.","I am a student."],
+            ["선생님","Teacher","선생님이 친절해요.","The teacher is kind."],
+            ["교실","Classroom","교실에 학생이 있어요.","There is a student in the classroom."],
+            ["책","Book","책을 읽어요.","I read a book."],
+            ["공책","Notebook","공책에 써요.","I write in my notebook."],
+            ["연필","Pencil","연필이 있어요.","I have a pencil."],
+            ["가방","Bag","가방이 무거워요.","The bag is heavy."],
+            ["수업","Class / Lesson","수업이 시작해요.","The class starts."],
+            ["친구","Friend","친구와 공부해요.","I study with my friend."]
+        ]
+    },
+    {
+        title:"My Home",
+        words:[
+            ["집","House / Home","집에 있어요.","I am at home."],
+            ["방","Room","방이 커요.","The room is big."],
+            ["거실","Living room","거실에서 쉬어요.","I rest in the living room."],
+            ["부엌","Kitchen","부엌에서 요리해요.","I cook in the kitchen."],
+            ["침대","Bed","침대에서 자요.","I sleep in bed."],
+            ["의자","Chair","의자에 앉아요.","I sit on a chair."],
+            ["책상","Desk","책상이 깨끗해요.","The desk is clean."],
+            ["창문","Window","창문을 열어요.","I open the window."],
+            ["문","Door","문을 닫아요.","I close the door."],
+            ["소파","Sofa","소파에 앉아요.","I sit on the sofa."]
+        ]
+    },
+    {
+        title:"Bathroom",
+        words:[
+            ["욕실","Bathroom","욕실에 있어요.","I am in the bathroom."],
+            ["수건","Towel","수건이 필요해요.","I need a towel."],
+            ["비누","Soap","비누로 씻어요.","I wash with soap."],
+            ["샴푸","Shampoo","샴푸를 사용해요.","I use shampoo."],
+            ["칫솔","Toothbrush","칫솔로 이를 닦아요.","I brush my teeth."],
+            ["치약","Toothpaste","치약을 써요.","I use toothpaste."],
+            ["거울","Mirror","거울을 봐요.","I look in the mirror."],
+            ["샤워","Shower","샤워를 해요.","I take a shower."],
+            ["물","Water","물을 마셔요.","I drink water."],
+            ["화장실","Restroom","화장실에 가요.","I go to the restroom."]
+        ]
+    },
+    {
+        title:"Food & Drinks",
+        words:[
+            ["음식","Food","음식이 맛있어요.","The food is delicious."],
+            ["밥","Rice / Meal","밥을 먹어요.","I eat a meal."],
+            ["김치","Kimchi","김치를 좋아해요.","I like kimchi."],
+            ["물","Water","물을 마셔요.","I drink water."],
+            ["우유","Milk","우유를 마셔요.","I drink milk."],
+            ["커피","Coffee","커피를 좋아해요.","I like coffee."],
+            ["빵","Bread","빵을 먹어요.","I eat bread."],
+            ["과일","Fruit","과일을 사요.","I buy fruit."],
+            ["사과","Apple","사과가 빨개요.","The apple is red."],
+            ["식당","Restaurant","식당에 가요.","I go to a restaurant."]
+        ]
+    },
+    {
+        title:"Shopping",
+        words:[
+            ["가게","Store","가게에 가요.","I go to the store."],
+            ["시장","Market","시장에서 사요.","I buy things at the market."],
+            ["가격","Price","가격이 비싸요.","The price is expensive."],
+            ["돈","Money","돈이 있어요.","I have money."],
+            ["카드","Card","카드로 계산해요.","I pay by card."],
+            ["옷","Clothes","옷을 사요.","I buy clothes."],
+            ["신발","Shoes","신발이 예뻐요.","The shoes are pretty."],
+            ["가방","Bag","가방을 봐요.","I look at a bag."],
+            ["얼마","How much","얼마예요?","How much is it?"],
+            ["주세요","Please give me","이거 주세요.","Please give me this."]
+        ]
+    }
+];
+
+/* PROGRESS STORAGE */
+
+function getProgress() {
+    return JSON.parse(
+        localStorage.getItem("hangul_world_progress") || "{}"
+    );
+}
+
+function saveProgress(progress) {
+    localStorage.setItem(
+        "hangul_world_progress",
+        JSON.stringify(progress)
+    );
+}
+
+let progress = getProgress();
+let activeChapter = 0;
+let activeWord = 0;
+
+function isChapterCompleted(index) {
+    return progress[index] && progress[index].completed === true;
+}
+
+function isChapterUnlocked(index) {
+    return index === 0 || isChapterCompleted(index - 1);
+}
+
+function getLearnedCount(index) {
+    return progress[index]?.learned?.length || 0;
+}
+
+/* RENDER CHAPTERS */
+
+function renderChapters() {
+    const cards = document.querySelectorAll(".chapter-card");
+    let completed = 0;
+
+    cards.forEach((card, index) => {
+        const button = card.querySelector("button");
+        const unlocked = isChapterUnlocked(index);
+        const finished = isChapterCompleted(index);
+        const learned = getLearnedCount(index);
+
+        card.classList.toggle("locked", !unlocked);
+        card.classList.toggle("completed", finished);
+
+        if (finished) completed++;
+
+        if (!unlocked) {
+            button.disabled = true;
+            button.textContent = "🔒 Locked";
+        } else {
+            button.disabled = false;
+            button.textContent = finished
+                ? "Review Chapter ↻"
+                : "Continue · " + learned + "/10 →";
+        }
+    });
+
+    const percent = Math.round((completed / chapters.length) * 100);
+
+    document.getElementById("progressPercent").textContent = percent + "%";
+    document.getElementById("progressFill").style.width = percent + "%";
+
+    document.getElementById("progressCaption").textContent =
+        completed + " of 5 chapters completed. Keep learning!";
+}
+
+/* OPEN CHAPTER */
+
+const chapterModal = document.getElementById("chapterModal");
+const wordModal = document.getElementById("wordModal");
+const lessonList = document.getElementById("lessonList");
+
+document.querySelectorAll(".chapter-card").forEach((card, index) => {
+    card.querySelector("button").addEventListener("click", () => {
+        if (!isChapterUnlocked(index)) return;
+
+        activeChapter = index;
+        openChapter(index);
+    });
+});
+
+function openChapter(index) {
+    document.getElementById("modalTitle").textContent = chapters[index].title;
+
+    const learned = progress[index]?.learned || [];
+
+    lessonList.innerHTML = "";
+
+    chapters[index].words.forEach((word, wordIndex) => {
+        const done = learned.includes(wordIndex);
+
+        const item = document.createElement("div");
+        item.className = "lesson-item";
+
+        const info = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = word[0] + " · " + word[1];
+
+        const small = document.createElement("small");
+        small.textContent = done ? "Completed ✓" : "Vocabulary practice";
+
+        info.append(strong, small);
+
+        const button = document.createElement("button");
+        button.textContent = done ? "Review" : "Learn";
+        button.addEventListener("click", () => openWord(wordIndex));
+
+        item.append(info, button);
+        lessonList.appendChild(item);
+    });
+
+    const finish = document.createElement("button");
+    finish.className = "complete-button";
+    finish.textContent = "Complete Chapter ✓";
+
+    finish.addEventListener("click", () => {
+        const current = progress[index]?.learned || [];
+
+        if (current.length < 10) {
+            alert("Learn all 10 words before completing this chapter.");
+            return;
+        }
+
+        progress[index] = {
+            learned: current,
+            completed: true
+        };
+
+        saveProgress(progress);
+        renderChapters();
+        chapterModal.classList.remove("show");
+
+        alert("Chapter completed! The next chapter is now unlocked.");
+    });
+
+    lessonList.appendChild(finish);
+    chapterModal.classList.add("show");
+}
+
+/* WORD DETAIL */
+
+function openWord(wordIndex) {
+    activeWord = wordIndex;
+
+    const word = chapters[activeChapter].words[wordIndex];
+
+    document.getElementById("wordKorean").textContent = word[0];
+    document.getElementById("wordMeaning").textContent = word[1];
+    document.getElementById("wordExample").innerHTML =
+        word[2] + "<br>" + word[3];
+
+    chapterModal.classList.remove("show");
+    wordModal.classList.add("show");
+}
+
+document.getElementById("markWordButton").addEventListener("click", () => {
+    if (!progress[activeChapter]) {
+        progress[activeChapter] = {
+            learned: [],
+            completed: false
+        };
+    }
+
+    const learned = progress[activeChapter].learned;
+
+    if (!learned.includes(activeWord)) {
+        learned.push(activeWord);
+    }
+
+    saveProgress(progress);
+    wordModal.classList.remove("show");
+
+    openChapter(activeChapter);
+    renderChapters();
+});
+
+/* CLOSE MODALS */
+
+document.getElementById("closeModal").addEventListener("click", () => {
+    chapterModal.classList.remove("show");
+});
+
+document.getElementById("closeWordModal").addEventListener("click", () => {
+    wordModal.classList.remove("show");
+});
+
+chapterModal.addEventListener("click", event => {
+    if (event.target === chapterModal) {
+        chapterModal.classList.remove("show");
+    }
+});
+
+wordModal.addEventListener("click", event => {
+    if (event.target === wordModal) {
+        wordModal.classList.remove("show");
+    }
+});
+
+/* INITIALIZE */
+
+renderChapters();
+</script>
+
+</body>
+</html>

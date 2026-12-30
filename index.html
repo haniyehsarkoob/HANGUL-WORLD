@@ -1,0 +1,1316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangul World | Learn Korean Your Way</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Jua&display=swap');
+
+:root {
+    --bg: #f7efff;
+    --surface: rgba(255,255,255,.82);
+    --surface-solid: #fffaff;
+    --text: #39216f;
+    --muted: #8b78ad;
+    --pink: #ed72c4;
+    --purple: #9162e9;
+    --blue: #a5a5f5;
+    --border: #e8d5fa;
+    --shadow: 0 12px 35px rgba(104,65,161,.12);
+}
+
+body.dark {
+    --bg: #19142d;
+    --surface: rgba(42,33,66,.91);
+    --surface-solid: #29203f;
+    --text: #f4eaff;
+    --muted: #b6a4d6;
+    --pink: #ef83cf;
+    --purple: #a98aff;
+    --blue: #aaa5ff;
+    --border: #51416f;
+    --shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(245,174,225,.35), transparent 28%),
+        radial-gradient(circle at 90% 70%, rgba(173,157,255,.25), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* BACKGROUND DETAILS */
+
+.background-glow {
+    position: fixed;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: .25;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #e98dd5;
+    top: 180px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #9c87f5;
+    right: -150px;
+    bottom: 20px;
+}
+
+.floating-letter {
+    position: fixed;
+    z-index: -1;
+    font-family: 'Jua', sans-serif;
+    font-size: 65px;
+    opacity: .16;
+    color: var(--purple);
+    animation: floatLetter 7s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.letter-one {
+    top: 22%;
+    left: 5%;
+}
+
+.letter-two {
+    top: 65%;
+    right: 7%;
+    animation-delay: 2s;
+}
+
+.letter-three {
+    top: 12%;
+    right: 20%;
+    animation-delay: 4s;
+}
+
+.letter-four {
+    bottom: 10%;
+    left: 18%;
+    animation-delay: 1s;
+}
+
+@keyframes floatLetter {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-28px) rotate(8deg); }
+}
+
+/* HEADER - KEEP THIS DESIGN IDENTICAL ON EVERY PAGE */
+
+.site-header {
+    width: min(1450px, 94%);
+    margin: 22px auto 0;
+    min-height: 82px;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    position: relative;
+    z-index: 20;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 190px;
+}
+
+.brand-logo {
+    width: 53px;
+    height: 53px;
+    border-radius: 17px;
+    background: linear-gradient(140deg, #f8b5e7, #b99bff);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-family: 'Jua', sans-serif;
+    font-size: 25px;
+    box-shadow: 0 5px 14px rgba(166,103,220,.25);
+    transform: rotate(-5deg);
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.5px;
+}
+
+.brand-tagline {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 1;
+}
+
+.nav-link {
+    padding: 11px 13px;
+    border-radius: 15px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #f8d9f0;
+    color: #b13d9a;
+}
+
+body.dark .nav-link:hover,
+body.dark .nav-link.active {
+    background: #49345f;
+    color: #f4a5dd;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.language-button {
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.login-status {
+    display: none;
+    background: #f8e0f3;
+    color: #9b3b91;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+body.dark .login-status {
+    background: #49345f;
+    color: #f6b6e4;
+}
+
+/* THEME CONTROL */
+
+.theme-control {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 30px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+}
+
+.theme-control button {
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+    transition: .2s;
+}
+
+.theme-control button.selected {
+    background: #ffe6a9;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* MAIN */
+
+main {
+    width: min(1300px, 92%);
+    margin: 55px auto 45px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 55px;
+    min-height: 570px;
+}
+
+.hero-content {
+    padding: 25px 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #bd58a9;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    font-family: 'Jua', sans-serif;
+    font-size: clamp(42px, 5.3vw, 72px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    max-width: 650px;
+}
+
+.gradient-word {
+    background: linear-gradient(90deg, #ec65bd, #9664e9);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 22px 0 25px;
+    font-weight: 700;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    border: none;
+    border-radius: 15px;
+    padding: 14px 23px;
+    background: linear-gradient(110deg, #ed72c4, #9865e9);
+    color: white;
+    font-weight: 900;
+    box-shadow: 0 7px 17px rgba(177,95,206,.25);
+    transition: .25s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(177,95,206,.35);
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px 20px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 900;
+    transition: .2s;
+}
+
+.secondary-button:hover {
+    border-color: var(--pink);
+}
+
+/* LOGIN PANEL */
+
+.login-panel {
+    width: 100%;
+    max-width: 430px;
+    justify-self: center;
+    padding: 30px;
+    border-radius: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+    position: relative;
+}
+
+.panel-decoration {
+    position: absolute;
+    top: -19px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f7b2e4, #a98af6);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-family: 'Jua', sans-serif;
+    font-size: 26px;
+    transform: rotate(9deg);
+    box-shadow: 0 6px 15px rgba(159,101,212,.2);
+}
+
+.panel-logo {
+    text-align: center;
+    font-family: 'Jua', sans-serif;
+    font-size: 44px;
+    color: var(--purple);
+    margin-bottom: 7px;
+}
+
+.login-panel h2 {
+    text-align: center;
+    font-family: 'Jua', sans-serif;
+    font-size: 29px;
+    margin-bottom: 7px;
+}
+
+.panel-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.form-field {
+    margin-bottom: 13px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    margin: 0 0 7px 4px;
+}
+
+.form-field input {
+    width: 100%;
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 15px;
+    background: var(--surface-solid);
+    color: var(--text);
+    padding: 14px 15px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.form-field input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(160,115,230,.12);
+}
+
+.form-submit {
+    width: 100%;
+    margin-top: 7px;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: 900;
+    background: linear-gradient(110deg, #ec72c2, #9864e9);
+    box-shadow: 0 7px 16px rgba(166,91,204,.2);
+}
+
+.form-submit:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 18px 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: "";
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+}
+
+.switch-form {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--purple);
+    border-radius: 15px;
+    color: var(--text);
+    font-weight: 900;
+}
+
+.switch-form:hover {
+    background: rgba(160,110,225,.08);
+}
+
+.form-message {
+    min-height: 20px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #d34b91;
+    margin-top: 10px;
+}
+
+/* FEATURES */
+
+.features {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(140deg, #f7a9dc, #a98bfa);
+    color: white;
+    font-size: 22px;
+}
+
+.feature-card h3 {
+    font-family: 'Jua', sans-serif;
+    font-size: 17px;
+    margin-bottom: 3px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    width: min(1450px, 94%);
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    padding: 19px 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+footer strong {
+    color: var(--text);
+}
+
+/* LOGIN WARNING MODAL */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,18,55,.55);
+    backdrop-filter: blur(7px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(390px, 100%);
+    padding: 30px;
+    border-radius: 27px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 70px rgba(0,0,0,.2);
+    text-align: center;
+    animation: modalIn .25s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(15px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.modal-box h2 {
+    font-family: 'Jua', sans-serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+
+.close-modal {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--text);
+    padding: 13px;
+    font-weight: 900;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .hero {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        width: 94%;
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .brand {
+        min-width: auto;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .theme-control {
+        display: none;
+    }
+
+    .nav-link {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    main {
+        margin-top: 35px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .login-panel {
+        max-width: 450px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand-tagline {
+        display: none;
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-name {
+        font-size: 13px;
+    }
+
+    .language-button {
+        padding: 8px;
+    }
+
+    .login-status {
+        display: none !important;
+    }
+
+    .login-panel {
+        padding: 23px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="floating-letter letter-one">가</div>
+<div class="floating-letter letter-two">한</div>
+<div class="floating-letter letter-three">글</div>
+<div class="floating-letter letter-four">사</div>
+
+<!-- HEADER -->
+<header class="site-header">
+
+    <a href="index.html" class="brand">
+        <div class="brand-logo">한글</div>
+        <div>
+            <div class="brand-name">HANGUL<br>WORLD</div>
+            <span class="brand-tagline">Learn Korean your way ♡</span>
+        </div>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link active">⌂ Home</a>
+        <a href="lessons.html" class="nav-link protected-link">▣ Lessons</a>
+        <a href="games.html" class="nav-link protected-link">♧ Games</a>
+        <a href="tests.html" class="nav-link protected-link">♜ Tests</a>
+        <a href="progress.html" class="nav-link protected-link">▥ Progress</a>
+        <a href="about.html" class="nav-link protected-link">ⓘ About</a>
+    </nav>
+
+    <div class="header-actions">
+
+        <div class="theme-control">
+            <button type="button" id="lightTheme" aria-label="Light theme">☀️</button>
+            <button type="button" id="darkTheme" aria-label="Dark theme">🌙</button>
+        </div>
+
+        <button type="button" class="language-button" id="languageButton">
+            🇰🇷 EN⌄
+        </button>
+
+        <span class="login-status" id="headerGreeting"></span>
+
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                ✦ WELCOME TO HANGUL WORLD ✦
+            </div>
+
+            <h1>
+                Discover the<br>
+                <span class="gradient-word">Beautiful</span><br>
+                World of Korean!
+            </h1>
+
+            <p class="hero-description">
+                Learn Hangul, discover new words, build sentences
+                and enjoy your own Korean learning journey.
+                Small steps can lead to big achievements.
+            </p>
+
+            <div class="hero-actions">
+                <button class="primary-button" id="startButton">
+                    Start Learning →
+                </button>
+
+                <button class="secondary-button" id="aboutButton">
+                    Explore the Website ♡
+                </button>
+            </div>
+
+            <p style="margin-top:22px;color:var(--muted);font-size:12px;font-weight:800;">
+                آزمون زبان کره‌ای با هانیه
+            </p>
+
+        </div>
+
+        <!-- LOGIN / REGISTER PANEL -->
+        <div class="login-panel" id="loginPanel">
+
+            <div class="panel-decoration">가</div>
+
+            <div class="panel-logo">한글</div>
+
+            <h2 id="formTitle">Welcome to Hangul World!</h2>
+
+            <p class="panel-subtitle" id="formSubtitle">
+                Log in to continue your Korean journey ♡
+            </p>
+
+            <form id="accountForm">
+
+                <div class="form-field">
+                    <label for="userName">Your Name</label>
+                    <input
+                        type="text"
+                        id="userName"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="userEmail">Your Email</label>
+                    <input
+                        type="email"
+                        id="userEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-field" id="passwordField">
+                    <label for="userPassword">Password</label>
+                    <input
+                        type="password"
+                        id="userPassword"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                        minlength="4"
+                    >
+                </div>
+
+                <button type="submit" class="form-submit" id="submitButton">
+                    Create Account ♡
+                </button>
+
+            </form>
+
+            <div class="form-divider">or</div>
+
+            <button class="switch-form" id="switchFormButton">
+                Already have an account? Log In
+            </button>
+
+            <div class="form-message" id="formMessage"></div>
+
+            <div id="loggedInArea" style="display:none;text-align:center;">
+                <p style="font-size:14px;color:var(--muted);margin:15px 0;">
+                    Your account is ready. Your Korean journey starts here!
+                </p>
+                <button class="primary-button" id="continueButton">
+                    Continue to Learning →
+                </button>
+                <button class="switch-form" id="logoutButton" style="margin-top:12px;">
+                    Log Out
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <article class="feature-card">
+            <div class="feature-icon">가</div>
+            <div>
+                <h3>New Words Every Day</h3>
+                <p>Build your Korean vocabulary step by step.</p>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">♧</div>
+            <div>
+                <h3>Fun Games & Activities</h3>
+                <p>Practice Korean through interactive games.</p>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">★</div>
+            <div>
+                <h3>Track Your Progress</h3>
+                <p>See your achievements and keep improving.</p>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div>♡ <strong>HANGUL WORLD</strong> · Learn · Practice · Achieve ♡</div>
+    <div>Designed & Developed by <strong>Haniyeh</strong> ♡</div>
+</footer>
+
+<!-- LOGIN WARNING -->
+<div class="modal-overlay" id="loginWarning">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">🔒</div>
+
+        <h2>Please Log In First!</h2>
+
+        <p>
+            You need to log in or create an account before
+            accessing this section of Hangul World.
+        </p>
+
+        <div class="modal-buttons">
+            <button class="primary-button" id="openLoginButton">
+                Log In →
+            </button>
+
+            <button class="close-modal" id="closeWarningButton">
+                Later
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* =====================================
+   HANGUL WORLD - MAIN PAGE SCRIPT
+   ===================================== */
+
+/* THEME SETTINGS */
+
+const lightThemeButton = document.getElementById("lightTheme");
+const darkThemeButton = document.getElementById("darkTheme");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+
+    lightThemeButton.classList.toggle("selected", theme !== "dark");
+    darkThemeButton.classList.toggle("selected", theme === "dark");
+
+    localStorage.setItem("hangul_world_theme", theme);
+}
+
+const savedTheme = localStorage.getItem("hangul_world_theme") || "light";
+applyTheme(savedTheme);
+
+lightThemeButton.addEventListener("click", () => {
+    applyTheme("light");
+});
+
+darkThemeButton.addEventListener("click", () => {
+    applyTheme("dark");
+});
+
+
+/* LANGUAGE SETTINGS */
+
+const languageButton = document.getElementById("languageButton");
+
+let currentLanguage =
+    localStorage.getItem("hangul_world_language") || "EN";
+
+function applyLanguage(language) {
+    currentLanguage = language;
+    localStorage.setItem("hangul_world_language", language);
+
+    languageButton.textContent =
+        language === "EN" ? "🇰🇷 EN⌄" : "🇰🇷 한국어⌄";
+
+    document.documentElement.lang =
+        language === "EN" ? "en" : "ko";
+}
+
+applyLanguage(currentLanguage);
+
+languageButton.addEventListener("click", () => {
+    applyLanguage(currentLanguage === "EN" ? "KR" : "EN");
+});
+
+
+/* ACCOUNT SETTINGS */
+
+const accountForm = document.getElementById("accountForm");
+const userNameInput = document.getElementById("userName");
+const userEmailInput = document.getElementById("userEmail");
+const userPasswordInput = document.getElementById("userPassword");
+
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+const submitButton = document.getElementById("submitButton");
+const switchFormButton = document.getElementById("switchFormButton");
+const formMessage = document.getElementById("formMessage");
+const passwordField = document.getElementById("passwordField");
+
+const loggedInArea = document.getElementById("loggedInArea");
+const headerGreeting = document.getElementById("headerGreeting");
+
+let isLoginMode = false;
+
+function getAccount() {
+    try {
+        return JSON.parse(localStorage.getItem("hangul_world_account"));
+    } catch {
+        return null;
+    }
+}
+
+function getCurrentUser() {
+    try {
+        return JSON.parse(localStorage.getItem("hangul_world_user"));
+    } catch {
+        return null;
+    }
+}
+
+function setLoginMode(loginMode) {
+    isLoginMode = loginMode;
+
+    formTitle.textContent = loginMode
+        ? "Welcome Back!"
+        : "Create Your Account!";
+
+    formSubtitle.textContent = loginMode
+        ? "Log in to continue your Korean journey ♡"
+        : "Start your Korean learning journey today ♡";
+
+    submitButton.textContent = loginMode
+        ? "Log In →"
+        : "Create Account ♡";
+
+    switchFormButton.textContent = loginMode
+        ? "New here? Create an Account"
+        : "Already have an account? Log In";
+
+    passwordField.querySelector("label").textContent =
+        loginMode ? "Password" : "Create a Password";
+
+    userPasswordInput.autocomplete =
+        loginMode ? "current-password" : "new-password";
+
+    formMessage.textContent = "";
+}
+
+switchFormButton.addEventListener("click", () => {
+    setLoginMode(!isLoginMode);
+});
+
+accountForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = userNameInput.value.trim();
+    const email = userEmailInput.value.trim().toLowerCase();
+    const password = userPasswordInput.value;
+
+    if (!name || !email || !password) {
+        formMessage.textContent = "Please complete all fields.";
+        return;
+    }
+
+    if (isLoginMode) {
+        const account = getAccount();
+
+        if (
+            !account ||
+            account.email !== email ||
+            account.password !== password
+        ) {
+            formMessage.textContent =
+                "Account details are incorrect. Please try again.";
+            return;
+        }
+
+        localStorage.setItem(
+            "hangul_world_user",
+            JSON.stringify({
+                name: account.name,
+                email: account.email
+            })
+        );
+
+        showLoggedInState();
+
+    } else {
+        const existingAccount = getAccount();
+
+        if (existingAccount && existingAccount.email === email) {
+            formMessage.textContent =
+                "This email already has an account. Please log in.";
+            setLoginMode(true);
+            userEmailInput.value = email;
+            return;
+        }
+
+        const account = {
+            name: name,
+            email: email,
+            password: password
+        };
+
+        localStorage.setItem(
+            "hangul_world_account",
+            JSON.stringify(account)
+        );
+
+        localStorage.setItem(
+            "hangul_world_user",
+            JSON.stringify({
+                name: name,
+                email: email
+            })
+        );
+
+        showLoggedInState();
+    }
+});
+
+
+/* USER DISPLAY */
+
+function showLoggedInState() {
+    const user = getCurrentUser();
+
+    if (!user) return;
+
+    accountForm.style.display = "none";
+    document.querySelector(".form-divider").style.display = "none";
+    switchFormButton.style.display = "none";
+
+    formTitle.textContent = "Welcome, " + user.name + "!";
+    formSubtitle.textContent =
+        "Your Korean learning journey is ready ♡";
+
+    loggedInArea.style.display = "block";
+
+    headerGreeting.textContent = "Hi, " + user.name;
+    headerGreeting.style.display = "inline-block";
+}
+
+function showGuestState() {
+    accountForm.style.display = "block";
+    document.querySelector(".form-divider").style.display = "flex";
+    switchFormButton.style.display = "block";
+    loggedInArea.style.display = "none";
+
+    headerGreeting.style.display = "none";
+
+    setLoginMode(false);
+}
+
+if (getCurrentUser()) {
+    showLoggedInState();
+}
+
+
+/* LOG OUT */
+
+document.getElementById("logoutButton").addEventListener("click", () => {
+    localStorage.removeItem("hangul_world_user");
+    showGuestState();
+    userNameInput.value = "";
+    userEmailInput.value = "";
+    userPasswordInput.value = "";
+    formMessage.textContent = "You have logged out.";
+});
+
+
+/* ACCESS PROTECTION */
+
+const loginWarning = document.getElementById("loginWarning");
+const loginPanel = document.getElementById("loginPanel");
+
+function openWarning() {
+    loginWarning.classList.add("show");
+}
+
+function closeWarning() {
+    loginWarning.classList.remove("show");
+}
+
+document.querySelectorAll(".protected-link").forEach(link => {
+    link.addEventListener("click", (event) => {
+        if (!getCurrentUser()) {
+            event.preventDefault();
+            openWarning();
+        }
+    });
+});
+
+document.getElementById("closeWarningButton")
+    .addEventListener("click", closeWarning);
+
+document.getElementById("openLoginButton")
+    .addEventListener("click", () => {
+        closeWarning();
+
+        loginPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        userNameInput.focus();
+    });
+
+
+/* HERO BUTTONS */
+
+function goToLessons() {
+    if (!getCurrentUser()) {
+        openWarning();
+        return;
+    }
+
+    window.location.href = "lessons.html";
+}
+
+document.getElementById("startButton")
+    .addEventListener("click", goToLessons);
+
+document.getElementById("continueButton")
+    .addEventListener("click", goToLessons);
+
+document.getElementById("aboutButton")
+    .addEventListener("click", () => {
+        if (!getCurrentUser()) {
+            openWarning();
+            return;
+        }
+
+        window.location.href = "about.html";
+    });
+
+
+/* CLOSE MODAL BY CLICKING OUTSIDE */
+
+loginWarning.addEventListener("click", (event) => {
+    if (event.target === loginWarning) {
+        closeWarning();
+    }
+});
+
+/* CLOSE MODAL WITH ESCAPE */
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeWarning();
+    }
+});
+</script>
+
+</body>
+</html>
